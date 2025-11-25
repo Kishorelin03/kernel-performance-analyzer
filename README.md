@@ -5,12 +5,14 @@ A comprehensive Python-based CLI tool for analyzing Linux system performance dur
 ## 🚀 Features
 
 - **Real-time Monitoring**: Live dashboard showing CPU, GPU, memory, and I/O metrics
+- **Web Dashboard**: Beautiful web interface accessible from any browser
+- **CLI Tool**: Command-line interface for terminal-based monitoring
 - **Background Logging**: Automatic logging of performance metrics to JSONL format
 - **Intelligent Analysis**: Detect bottlenecks, under-utilization, and performance issues
 - **Export Capabilities**: Convert logs to CSV or JSON for further analysis
 - **No Root Required**: Works without elevated privileges
 - **GPU Support**: Automatic detection and monitoring of NVIDIA GPUs via nvidia-smi
-- **Beautiful CLI**: Rich terminal UI with color-coded metrics and tables
+- **Beautiful UI**: Rich terminal UI and modern web dashboard with charts
 
 ## 📋 Requirements
 
@@ -43,7 +45,30 @@ kpa monitor
 
 ## 📖 Usage
 
-### Monitor System Performance
+### Web Dashboard (Recommended)
+
+Start the web application for a browser-based dashboard:
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the web app
+python app.py
+```
+
+Then open your browser to: `http://localhost:5000`
+
+**Features:**
+- Real-time metrics updates every 2 seconds
+- Interactive charts showing performance trends
+- One-click log analysis
+- Export logs directly from the browser
+- Mobile-responsive design
+
+**Deploy Online**: See [DEPLOYMENT.md](DEPLOYMENT.md) for instructions on deploying to Render, Railway, Heroku, and other platforms.
+
+### Monitor System Performance (CLI)
 
 Start live monitoring with a real-time dashboard:
 
@@ -231,18 +256,36 @@ Logs are stored in JSONL (JSON Lines) format, where each line is a JSON object:
 
 5. **Review insights and optimize** based on recommendations
 
+## 🌐 Web Deployment
+
+Deploy the web dashboard online for remote monitoring:
+
+- **Render** (Free tier available) - See [DEPLOYMENT.md](DEPLOYMENT.md)
+- **Railway** ($5 free credit/month) - See [DEPLOYMENT.md](DEPLOYMENT.md)
+- **Heroku** - See [DEPLOYMENT.md](DEPLOYMENT.md)
+- **PythonAnywhere** - See [DEPLOYMENT.md](DEPLOYMENT.md)
+- **DigitalOcean App Platform** - See [DEPLOYMENT.md](DEPLOYMENT.md)
+
+Quick deploy to Render:
+1. Sign up at [render.com](https://render.com)
+2. Connect your GitHub repo
+3. Use build command: `pip install -r requirements.txt`
+4. Use start command: `gunicorn app:app --bind 0.0.0.0:$PORT`
+5. Deploy!
+
 ## 🚧 Future Improvements
 
 - [ ] Support for multiple GPUs
 - [ ] Network I/O monitoring
 - [ ] Process-specific monitoring
 - [ ] Real-time alerting
-- [ ] Web dashboard interface
+- [ ] User authentication for web dashboard
 - [ ] Integration with ML frameworks (TensorFlow, PyTorch)
 - [ ] Performance regression detection
 - [ ] Automated optimization suggestions
 - [ ] Historical trend analysis
 - [ ] Export to Prometheus/Grafana format
+- [ ] WebSocket support for real-time updates
 
 ## 🤝 Contributing
 
